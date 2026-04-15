@@ -290,8 +290,9 @@ function renderCollection(game) {
   const cursor = game.cursor || 0;
   const cursorCl = ALL_CLAUDES[Math.min(cursor, ALL_CLAUDES.length - 1)];
 
-  for (let r = 1; r <= 5; r++) {
-    const claudesOfR = getClaudesByRarity(r);
+  for (let r = 1; r < RARITY_NAMES.length; r++) {
+    const claudesOfR = getClaudesByRarity(r).filter(c => !c.secret);
+    if (claudesOfR.length === 0) continue;
     const foundOfR = claudesOfR.filter(c => isDiscovered(collection, c.id));
     const rc = RARITY_COLORS[r];
 
@@ -599,7 +600,7 @@ function renderGacha(game) {
       for (const { claude } of gr.results) {
         byCounts[claude.rarity] = (byCounts[claude.rarity] || 0) + 1;
       }
-      for (let r = 1; r <= 5; r++) {
+      for (let r = 1; r < RARITY_NAMES.length; r++) {
         if (!byCounts[r]) continue;
         const rc = RARITY_COLORS[r];
         const stars = RARITY_STARS[r];

@@ -243,10 +243,11 @@ function setupKeyboard() {
         return;
       }
       if (game.screen === 'collection' && !game.detailClaude) {
-        // Build display-order list matching renderer (rarity 1-5, no secrets in git ver)
+        // Build display-order list matching renderer — all rarities present, no secrets
+        const maxR = Math.max(...ALL_CLAUDES.filter(c => !c.secret).map(c => c.rarity));
         const displayOrder = [];
-        for (let r = 1; r <= 5; r++) {
-          displayOrder.push(...ALL_CLAUDES.filter(c => c.rarity === r));
+        for (let r = 1; r <= maxR; r++) {
+          displayOrder.push(...ALL_CLAUDES.filter(c => c.rarity === r && !c.secret));
         }
 
         const total = displayOrder.length;

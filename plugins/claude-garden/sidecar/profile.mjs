@@ -148,9 +148,9 @@ export function generateCard(persistent) {
   lines.push(leftRow(`Collection  ${discoveredCount}/${nonSecretTotal} (${pct}%)`));
 
   // Rarity breakdown (initials to avoid ★ width ambiguity)
-  const RARITY_INITIALS = ['', 'C', 'U', 'R', 'E', 'L'];
+  const RARITY_INITIALS = ['', 'C', 'U', 'R', 'E', 'L', 'M'];
   const rarityParts = [];
-  for (let r = 1; r <= 5; r++) {
+  for (let r = 1; r < RARITY_INITIALS.length; r++) {
     const count = discoveredIds.filter(id => {
       const cl = ALL_CLAUDES.find(c => c.id === id);
       return cl && cl.rarity === r && !cl.secret;
