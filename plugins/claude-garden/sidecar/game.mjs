@@ -229,6 +229,7 @@ const CONDITIONS = {
   debugger: (game) => game.consecutiveBash >= 5,
   overworked: (game) => (Date.now() - game.sessionStart) >= 3 * 60 * 60 * 1000,
   lucky: (game) => game.persistent.coins >= 777,
+  mythos_gate: (game) => game.persistent.totalCoins >= 1_000_000,
 };
 
 function checkAndNotifyAchievements(game) {

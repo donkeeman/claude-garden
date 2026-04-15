@@ -657,6 +657,23 @@ export const ALL_CLAUDES = [
       '  \u2517\u251b\u2517\u251b \u2517\u251b\u2517\u251b  ',
     ],
   },
+  // ═══════════════════════════════════
+  // ★★★★★★ Mythic (1)
+  // ═══════════════════════════════════
+  {
+    id: 'mythos', name: 'Mythos', rarity: 6,
+    desc: 'Whispered about. Rarely witnessed.',
+    condition: 'mythos_gate',
+    mini: ['\u2550\u2550\u2550\u2550\u2550', '\u2551* *\u2551'],
+    sprite: [
+      '    \u2550\u2550\u2550\u2550\u2550    ',
+      ' \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557 ',
+      '\u2554\u255d  *   *  \u255a\u2557',
+      '\u255a\u2557    \u25c7    \u2554\u255d',
+      ' \u255a\u2566\u2566\u2566\u2566\u2550\u2566\u2566\u2566\u2566\u255d ',
+      '  \u255a\u255d\u255a\u255d \u255a\u255d\u255a\u255d  ',
+    ],
+  },
 ];
 
 // Helper: get Claudes by rarity
