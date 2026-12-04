@@ -203,6 +203,7 @@ export const UNICODE_TO_CP437 = {
   0x2022: 0x07, // • bullet
   0x266A: 0x0D, // ♪ eighth note
   0x2663: 0x05, // ♣ club (Terra's clovers)
+  0x263C: 0x0F, // ☼ sun (Sol)
   0x25B2: 0x1E, // ▲ black up triangle
   0x25BC: 0x1F, // ▼ black down triangle
   0x25BD: 0x1F, // ▽ → ▼

@@ -492,6 +492,42 @@ const CODEX_ART = {
       '    ╰╯ ╰╯    ',
     ],
   },
+  // ═══════════════════════════════════
+  // ★★★★★ Legendary
+  // ═══════════════════════════════════
+  rainbow: {
+    mini: ['~╭─╮~', '(░▓░)'],
+    sprite: [
+      '~ ╭─╮╭─╮╭─╮ ~',
+      '~ (┌─────┐) ~',
+      '  (│░▒▓▒░│)  ',
+      '  (└─────┘)  ',
+      '~  ╰ > - ╯  ~',
+      ' ~  ╰╯ ╰╯  ~ ',
+    ],
+  },
+  mystery: {
+    mini: ['?╭?╮?', '(? ?)'],
+    sprite: [
+      '? ╭?╮╭?╮╭?╮ ?',
+      '? (┌─────┐) ?',
+      '  (│ ? ? │)  ',
+      '  (└─────┘)  ',
+      '?  ╰ > ? ╯  ?',
+      ' ?  ╰╯ ╰╯  ? ',
+    ],
+  },
+  lucky: {
+    mini: ['$╭$╮$', '(777)'],
+    sprite: [
+      '$ ╭─╮╭$╮╭─╮ $',
+      '$ (┌─────┐) $',
+      '  (│7 7 7│)  ',
+      '  (└─────┘)  ',
+      '$  ╰ > - ╯  $',
+      ' $  ╰╯ ╰╯  $ ',
+    ],
+  },
 };
 
 // Codex-only model entries, one per tier from Rare up, mirroring the Claude
@@ -525,7 +561,21 @@ const CODEX_MODELS = [
       '▒▒▒▒╰╯▒╰╯▒▒▒▒',
     ],
   },
-  // Sol ★5, Astra ★6 — not drawn yet.
+  {
+    // The everyday workhorse: a sun rising out of the cloud, rays all round.
+    id: 'sol', name: 'Sol', rarity: 5,
+    desc: 'Bright and tireless. Does the heavy lifting.',
+    mini: ['╲ ☼ ╱', '(◆ ◆)'],
+    sprite: [
+      '╲ ╭─╮ ☼ ╭─╮ ╱',
+      '  (┌─────┐)  ',
+      '─ (│ ◆ ◆ │) ─',
+      '  (└─────┘)  ',
+      '╱  ╰ > - ╯  ╲',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  // Astra ★6 — not drawn yet.
 ];
 
 // Shared variants in Claude-roster order, art swapped in. Ids without Codex
