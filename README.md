@@ -9,7 +9,7 @@ Claude Garden runs as a terminal sidecar alongside Claude Code. Every time Claud
 ### Game mechanics
 
 - **Tool calls** earn coins and have a 55% chance to spawn a Claude
-- **47 Claude variants** across 6 rarity tiers (Common → Mythic)
+- **49 Claude variants** across 6 rarity tiers (Common → Mythic)
 - **4 upgradeable facilities**: GPU (coins/tool), RAM (garden slots), Cooling (rare multiplier), Antenna (max rarity)
 - **Duplicates** give bonus coins based on rarity
 - **Tool failures** cost you coins
