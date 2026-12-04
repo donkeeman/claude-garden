@@ -59,13 +59,14 @@ export const FACILITIES = {
     name: 'Antenna',
     icon: 'Y>',
     desc: 'Max rarity',
-    maxLevel: 5,
+    maxLevel: 6,
     levels: [
       { value: 1, cost: 0 },
       { value: 2, cost: 500 },
       { value: 3, cost: 5000 },
       { value: 4, cost: 30000 },
       { value: 5, cost: 100000 },
+      { value: 6, cost: 500000 },
     ],
   },
 };

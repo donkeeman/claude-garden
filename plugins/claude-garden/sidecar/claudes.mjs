@@ -14,20 +14,24 @@
 //   ▐· ·▌          line 1: face
 //    ▘ ▝           line 2: feet
 
-export const RARITY_NAMES = ['', 'Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'];
-export const RARITY_STARS = ['', '\u2605', '\u2605\u2605', '\u2605\u2605\u2605', '\u2605\u2605\u2605\u2605', '\u2605\u2605\u2605\u2605\u2605'];
+export const RARITY_NAMES = ['', 'Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'];
+export const RARITY_STARS = ['', '\u2605', '\u2605\u2605', '\u2605\u2605\u2605', '\u2605\u2605\u2605\u2605', '\u2605\u2605\u2605\u2605\u2605', '\u2605\u2605\u2605\u2605\u2605\u2605'];
 
 // ANSI colors per rarity
 export const RARITY_COLORS = {
-  1: '\x1b[37m',        // white
-  2: '\x1b[32m',        // green
-  3: '\x1b[36m',        // cyan
-  4: '\x1b[35m',        // magenta
-  5: '\x1b[33m',        // yellow/gold
+  1: '\x1b[37m',           // white
+  2: '\x1b[32m',           // green
+  3: '\x1b[36m',           // cyan
+  4: '\x1b[35m',           // magenta
+  5: '\x1b[33m',           // yellow/gold
+  6: '\x1b[1;31m',         // bold red — Mythic
 };
 
 // Duplicate bonus coins per rarity
-export const DUP_BONUS = [0, 2, 5, 15, 50, 200];
+export const DUP_BONUS = [0, 2, 5, 15, 50, 200, 1000];
+
+// Highest defined rarity (used to iterate rarity-indexed loops dynamically)
+export const MAX_RARITY = 6;
 
 export const ALL_CLAUDES = [
   // ═══════════════════════════════════
@@ -651,6 +655,36 @@ export const ALL_CLAUDES = [
       '\u2517\u2513    \u2501    \u250f\u251b',
       '@\u2517\u2533\u2533\u2533\u2533\u2501\u2533\u2533\u2533\u2533\u251b@',
       '  \u2517\u251b\u2517\u251b \u2517\u251b\u2517\u251b  ',
+    ],
+  },
+  // ═══════════════════════════════════
+  // ★★★★★★ Mythic (2)
+  // ═══════════════════════════════════
+  {
+    id: 'mythos', name: 'Mythos', rarity: 6,
+    desc: 'Whispered about. Rarely witnessed.',
+    condition: 'mythos_gate',
+    mini: ['\u2550\u2550\u2550\u2550\u2550', '\u2551* *\u2551'],
+    sprite: [
+      '    \u2550\u2550\u2550\u2550\u2550    ',
+      ' \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557 ',
+      '\u2554\u255d  *   *  \u255a\u2557',
+      '\u255a\u2557    \u25c7    \u2554\u255d',
+      ' \u255a\u2566\u2566\u2566\u2566\u2550\u2566\u2566\u2566\u2566\u255d ',
+      '  \u255a\u255d\u255a\u255d \u255a\u255d\u255a\u255d  ',
+    ],
+  },
+  {
+    id: 'fable', name: 'Fable', rarity: 6,
+    desc: 'The myth, retold for everyone.',
+    mini: ['_.-._', '║◇ ◇║'],
+    sprite: [
+      '  _.-~ ~-._  ',
+      ' ╔═════════╗ ',
+      '╔╝  ◇   ◇  ╚╗',
+      '╚╗    ·    ╔╝',
+      ' ╚╦╦╦╦═╦╦╦╦╝ ',
+      '  ╚╝╚╝ ╚╝╚╝  ',
     ],
   },
 ];

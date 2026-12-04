@@ -17,7 +17,7 @@ const STATE_TMP_PATH = join(STATE_DIR, 'state.json.tmp');
 const LEGACY_STATE_PATH = join(__dirname, '..', 'state.json');
 
 // Rarity spawn weights (before cooling multiplier)
-const BASE_WEIGHTS = { 1: 100, 2: 20, 3: 5, 4: 1, 5: 0.1 };
+const BASE_WEIGHTS = { 1: 100, 2: 20, 3: 5, 4: 1, 5: 0.1, 6: 0.01 };
 const SPAWN_CHANCE = 0.55; // 55% per tool call
 
 // Gacha system
@@ -229,6 +229,7 @@ const CONDITIONS = {
   debugger: (game) => game.consecutiveBash >= 5,
   overworked: (game) => (Date.now() - game.sessionStart) >= 3 * 60 * 60 * 1000,
   lucky: (game) => game.persistent.coins >= 777,
+  mythos_gate: (game) => game.persistent.totalCoins >= 1_000_000,
 };
 
 function checkAndNotifyAchievements(game) {
