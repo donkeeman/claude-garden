@@ -310,10 +310,129 @@ const CODEX_ART = {
       '    ╰╯ ╰╯ ▟▙ ',
     ],
   },
+  // ═══════════════════════════════════
+  // ★★★ Rare
+  // ═══════════════════════════════════
+  ninja: {
+    mini: ['▄▄▄▄▄', '█━ ━█'],
+    sprite: [
+      '  ▄▄▄▄▄▄▄▄▄  ',
+      '  █┌─────┐█< ',
+      '  █│ ━ ━ │█  ',
+      '  █└─────┘█  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  wizard: {
+    mini: ['▁▟█▙▁', '(* *)'],
+    sprite: [
+      '    ▁▟█▙▁    ',
+      '  (┌─────┐)  ',
+      '  (│ * * │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯ ╱*',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  astro: {
+    mini: ['╭───╮', '│o o│'],
+    sprite: [
+      ' ╭─────────╮ ',
+      ' │(┌─────┐)│ ',
+      ' │(│ o o │)│ ',
+      ' ╰(└─────┘)╯ ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  samurai: {
+    mini: ['━━▲━━', '(= =)'],
+    sprite: [
+      '  ━━━━▲━━━━  ',
+      '  (┌─────┐)  ',
+      '  (│ = = │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯┼══',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  ghost: {
+    mini: [' ╭░╮ ', '(░ ░)'],
+    sprite: [
+      '  ╭░╮╭░╮╭░╮  ',
+      '  (┌─────┐)  ',
+      '  (│ ░ ░ │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ~~~~~    ',
+    ],
+  },
+  pixel: {
+    mini: [' ┌─┐ ', '[> -]'],
+    sprite: [
+      '  ┌─┐┌─┐┌─┐  ',
+      '  [┌─────┐]  ',
+      '  [│ > - │]  ',
+      '  [└─────┘]  ',
+      '   └ > - ┘   ',
+      '    └┘ └┘    ',
+    ],
+  },
+  vampire: {
+    mini: ['▄▄▼▄▄', '(•v•)'],
+    sprite: [
+      '  ▄▄▄▄▼▄▄▄▄  ',
+      '  (┌─────┐)  ',
+      '  (│ • • │)  ',
+      '  (└─v─v─┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  debugger: {
+    mini: [' >_< ', '(@ @)'],
+    sprite: [
+      '  ╭─╮>_<╭─╮  ',
+      '  (┌─────┐)  ',
+      '  (│ @ @ │)  ',
+      '  (└─___─┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  alchemist: {
+    mini: ['°╭─╮°', '(◇ ◇)'],
+    sprite: [
+      '° ╭─╮╭─╮╭─╮ °',
+      '  (┌─────┐)  ',
+      '  (│ ◇ ◇ │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯ ▲ ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
 };
 
-// Codex-only model entries (Luna ★3, Terra ★4, Sol ★5, Astra ★6) — not drawn yet.
-const CODEX_MODELS = [];
+// Codex-only model entries, one per tier from Rare up, mirroring the Claude
+// ladder (Haiku / Sonnet / Opus / Fable): Luna ★3, Terra ★4, Sol ★5, Astra ★6.
+const CODEX_MODELS = [
+  {
+    // A giant crescent moon cradles the GPT, legs dangling over its edge.
+    id: 'luna', name: 'Luna', rarity: 3,
+    desc: 'Small and quick. Lights the way at night.',
+    mini: ['▄▀╭─╮', '▀▄- -'],
+    sprite: [
+      '▄▀╭─╮╭─╮╭─╮ *',
+      '█ (┌─────┐)  ',
+      '█ (│ - - │) ·',
+      '█ (└─────┘)  ',
+      '██▄╰ > - ╯ ▄▀',
+      ' ▀▀▀╰╯▀╰╯▀▀  ',
+    ],
+  },
+  // Terra ★4, Sol ★5, Astra ★6 — not drawn yet.
+];
 
 // Shared variants in Claude-roster order, art swapped in. Ids without Codex
 // art yet are left out until they're drawn.
