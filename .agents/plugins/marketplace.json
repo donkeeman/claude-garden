@@ -2,7 +2,7 @@
   "name": "donkeeman-codex-garden",
   "interface": {
     "displayName": "Codex Garden",
-    "shortDescription": "Idle pet collection game sidecar for Codex"
+    "shortDescription": "Idle GPT collection game sidecar for Codex"
   },
   "plugins": [
     {

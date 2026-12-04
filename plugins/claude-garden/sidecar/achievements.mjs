@@ -1,7 +1,7 @@
 // Garden — Achievement definitions + check logic
 //
 // Copy is authored with the Claude Code wording; `localize()` rewrites the
-// creature noun for other hosts (Claude → Pet on Codex). On Claude Code the
+// creature noun for other hosts (Claude → GPT on Codex). On Claude Code the
 // substitution is the identity, so nothing changes there.
 
 import { HOST } from './host.mjs';

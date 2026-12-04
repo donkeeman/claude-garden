@@ -7,7 +7,7 @@ Two editions ship from this repo, sharing one engine:
 | Edition | Host | Collect | State |
 |---------|------|---------|-------|
 | **Claude Garden** | Claude Code | 49 Claude variants | `~/.claude/claude-garden` |
-| **Codex Garden** | OpenAI Codex | 14 Codex variants (WIP) | `~/.codex/codex-garden` |
+| **Codex Garden** | OpenAI Codex | 14 GPT variants (WIP) | `~/.codex/codex-garden` |
 
 Collections are per-host — a Codex session grows its own garden, and both
 sidecars can run side by side.
@@ -105,7 +105,7 @@ claude-garden/                       # Marketplace root
 │   │   │   ├── claudes.mjs          # Rarity tables + roster selection
 │   │   │   ├── creatures/
 │   │   │   │   ├── claude-variants.mjs  # 49 Claude variants
-│   │   │   │   └── codex-variants.mjs   # Codex variants (shared ids + models)
+│   │   │   │   └── codex-variants.mjs   # GPT variants (shared ids + models)
 │   │   │   └── facilities.mjs       # Upgrade system definitions
 │   │   └── start.sh                 # Sidecar entry point
 │   └── codex-garden/                # Codex plugin  (generated — do not edit)

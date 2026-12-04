@@ -58,19 +58,19 @@ for (const entry of COPY) {
 put(join(DEST, '.codex-plugin', 'plugin.json'), json({
   name: 'codex-garden',
   version,
-  description: 'Collect pets while coding — idle collection game sidecar for Codex',
+  description: 'Collect GPTs while coding — idle collection game sidecar for Codex',
   author: { name: 'donkeeman' },
   homepage: REPO_URL,
   repository: REPO_URL,
   license: 'MIT',
-  keywords: ['game', 'sidecar', 'collection', 'pets'],
+  keywords: ['game', 'sidecar', 'collection', 'gpt'],
   hooks: './hooks/hooks.json',
   interface: {
     displayName: 'Codex Garden',
-    shortDescription: 'An idle pet collection game that grows while Codex works',
+    shortDescription: 'An idle GPT collection game that grows while Codex works',
     longDescription:
       'Codex Garden runs as a terminal sidecar next to Codex. Every tool call earns coins '
-      + 'and may hatch one of 39 pets across six rarity tiers. Collect them, chase the rare '
+      + 'and may bring in a GPT in one of its many costumes, across six rarity tiers. Collect them, chase the rare '
       + 'ones, and upgrade your facilities.',
     developerName: 'donkeeman',
     category: 'Productivity',
@@ -113,7 +113,7 @@ put(MARKETPLACE, json({
   name: 'donkeeman-codex-garden',
   interface: {
     displayName: 'Codex Garden',
-    shortDescription: 'Idle pet collection game sidecar for Codex',
+    shortDescription: 'Idle GPT collection game sidecar for Codex',
   },
   plugins: [
     {
