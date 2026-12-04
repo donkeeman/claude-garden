@@ -412,6 +412,86 @@ const CODEX_ART = {
       '    ╰╯ ╰╯    ',
     ],
   },
+  // ═══════════════════════════════════
+  // ★★★★ Epic
+  // ═══════════════════════════════════
+  dragon: {
+    mini: ['◢╭─╮◣', '(OMO)'],
+    sprite: [
+      ' ◢╭─╮╭─╮╭─╮◣ ',
+      '  (┌─────┐)  ',
+      'W (│ O O │) W',
+      '  (└──M──┘)  ',
+      'W  ╰ > - ╯  W',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  mecha: {
+    mini: ['╔═╗═╗', '║═ ═║'],
+    sprite: [
+      '  ╔═╗╔═╗╔═╗  ',
+      '  ╔┌─────┐╗  ',
+      '  ║│ ═ ═ │║  ',
+      '  ╚└─────┘╝  ',
+      '  ╚╦ > - ╦╝  ',
+      '   =╚╝ ╚╝=   ',
+    ],
+  },
+  phoenix: {
+    mini: ['╭▲▲▲╮', '~▲ ▲~'],
+    sprite: [
+      '  ╭▲╮╭▲╮╭▲╮  ',
+      '╲ (┌─────┐) ╱',
+      '~╲(│ ▲ ▲ │)╱~',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '  ~ ╰╯ ╰╯ ~  ',
+    ],
+  },
+  galaxy: {
+    mini: ['*╭─╮·', '(·*·)'],
+    sprite: [
+      '* ╭─╮╭─╮╭─╮ ·',
+      '  (┌─────┐)  ',
+      '  (│·*·*·│)  ',
+      '  (└─────┘)  ',
+      '·  ╰ > - ╯  *',
+      '  * ╰╯ ╰╯ ·  ',
+    ],
+  },
+  overworked: {
+    mini: [' zZz ', '(T T)'],
+    sprite: [
+      '  ╭─╮zZz╭─╮  ',
+      '  (┌─────┐)  ',
+      '  (│ T T │)  ',
+      '  (└─────┘)  ',
+      '!  ╰ > - ╯  !',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  hologram: {
+    mini: ['╭─╮  ', ' (▒▒)'],
+    sprite: [
+      ' ╭─╮╭─╮╭─╮   ',
+      '  (┌─────┐)  ',
+      '   (│ ▒ ▒ │) ',
+      '  (└─────┘)  ',
+      '    ╰ > - ╯  ',
+      '   ╰╯ ╰╯     ',
+    ],
+  },
+  timewarp: {
+    mini: ['@╭─╮@', '(< -)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      '@ (┌─────┐) @',
+      '  (│ < - │)  ',
+      '  (└─────┘)  ',
+      '@  ╰ < - ╯  @',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
 };
 
 // Codex-only model entries, one per tier from Rare up, mirroring the Claude
@@ -431,7 +511,21 @@ const CODEX_MODELS = [
       ' ▀▀▀╰╯▀╰╯▀▀  ',
     ],
   },
-  // Terra ★4, Sol ★5, Astra ★6 — not drawn yet.
+  {
+    // Gardener of the soil: a sprout from the cloud, a clover in each hand.
+    id: 'terra', name: 'Terra', rarity: 4,
+    desc: 'Tends the soil. Every garden starts here.',
+    mini: [' ╭♣╮ ', '♣^ ^♣'],
+    sprite: [
+      '  ╭─╮ ♣ ╭─╮  ',
+      '  (┌─────┐)  ',
+      '  (│ ^ ^ │)  ',
+      '  (└─────┘)  ',
+      ' ♣ ╰ > - ╯ ♣ ',
+      '▒▒▒▒╰╯▒╰╯▒▒▒▒',
+    ],
+  },
+  // Sol ★5, Astra ★6 — not drawn yet.
 ];
 
 // Shared variants in Claude-roster order, art swapped in. Ids without Codex
