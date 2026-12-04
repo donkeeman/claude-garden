@@ -6,11 +6,14 @@ import { homedir } from 'node:os';
 import { getGlyph, unicodeToCp437, GLYPH_WIDTH, GLYPH_HEIGHT } from './font-cp437.mjs';
 import { encodePng } from './png-encoder.mjs';
 import { generateCard } from './profile.mjs';
+import { HOST } from './host.mjs';
 
-const CARDS_DIR = join(homedir(), '.claude', 'claude-garden', 'cards');
+const CARDS_DIR = join(HOST.dataDir, 'cards');
 
-// Colors (RGBA). Orange on dark background matches the sidecar theme.
-const FG = [0xFF, 0xA8, 0x60, 0xFF]; // orange
+// Colors (RGBA) — the card ink matches the host's accent.
+const FG = HOST.id === 'codex'
+  ? [0x2D, 0xD4, 0xA8, 0xFF]  // teal
+  : [0xFF, 0xA8, 0x60, 0xFF]; // orange
 const BG = [0x1A, 0x1A, 0x1A, 0xFF]; // near-black
 
 // Measure longest line in visual width (CP437 chars are always 1 column).

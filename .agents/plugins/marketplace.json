@@ -1,0 +1,21 @@
+{
+  "name": "donkeeman-codex-garden",
+  "interface": {
+    "displayName": "Codex Garden",
+    "shortDescription": "Idle pet collection game sidecar for Codex"
+  },
+  "plugins": [
+    {
+      "name": "codex-garden",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-garden"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

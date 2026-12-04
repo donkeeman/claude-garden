@@ -1,28 +1,29 @@
 #!/usr/bin/env node
-import { mkdirSync, writeFileSync, readFileSync, existsSync, statSync, openSync, closeSync, unlinkSync, constants } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, statSync, openSync, closeSync, unlinkSync, constants } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { homedir, platform } from 'node:os';
+import { platform } from 'node:os';
 import { execSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { ensureDir, EVENT_DIR, parsePayload, readStdin, HOST } from './_hook-lib.mjs';
 
-const dir = join(homedir(), '.claude', 'claude-garden');
-mkdirSync(dir, { recursive: true });
+ensureDir();
 
-const eventsFile = join(dir, 'events.jsonl');
-const pidFile = join(dir, 'sidecar.pid');
-const lockFile = join(dir, 'sidecar.lock');
+const eventsFile = join(EVENT_DIR, 'events.jsonl');
+const pidFile = join(EVENT_DIR, 'sidecar.pid');
+const lockFile = join(EVENT_DIR, 'sidecar.lock');
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pluginDir = join(__dirname, '..');
 
-function main(input) {
-  let session = 'unknown';
-  try {
-    const j = JSON.parse(input);
-    session = j.session_id || 'unknown';
-  } catch {}
+// Forwarded to every child process so the sidecar lands on the same host
+// profile (data dir, roster, palette) as the hooks that feed it.
+const hostFlag = `--host=${HOST.id}`;
 
+function main(input) {
+  const j = parsePayload(input);
+  const session = j.session_id || 'unknown';
   const ts = new Date().toISOString();
+
   writeFileSync(eventsFile, JSON.stringify({ type: 'session_start', session, ts }) + '\n');
 
   if (isSidecarRunning()) return;
@@ -61,26 +62,11 @@ function releaseLock() {
   try { unlinkSync(lockFile); } catch {}
 }
 
-// Read stdin with timeout fallback — Claude Code may not close stdin promptly
-let input = '';
-let handled = false;
-process.stdin.setEncoding('utf-8');
-process.stdin.on('data', c => input += c);
-process.stdin.on('end', () => {
-  if (handled) return;
-  handled = true;
-  main(input);
-});
-// Fallback: if stdin doesn't close within 500ms, proceed anyway
-setTimeout(() => {
-  if (handled) return;
-  handled = true;
-  main(input);
-}, 500);
+readStdin(main);
 
 function getCurrentPluginVersion() {
   try {
-    const pkg = JSON.parse(readFileSync(join(pluginDir, '.claude-plugin', 'plugin.json'), 'utf-8'));
+    const pkg = JSON.parse(readFileSync(join(pluginDir, HOST.manifestDir, 'plugin.json'), 'utf-8'));
     return pkg.version || null;
   } catch {
     return null;
@@ -105,9 +91,15 @@ function getRunningProcessCommand(pid) {
 }
 
 function extractVersionFromCommand(cmd) {
-  // Match installed plugin path: cache/claude-garden/claude-garden/<version>/sidecar/...
-  const match = cmd.match(/claude-garden[\/\\]claude-garden[\/\\]([^\/\\]+)[\/\\]sidecar/);
-  return match ? match[1] : null;
+  // Installed plugin path, e.g. cache/claude-garden/claude-garden/<version>/sidecar/...
+  const named = cmd.match(
+    new RegExp(`${HOST.pluginName}[\\/\\\\]${HOST.pluginName}[\\/\\\\]([^\\/\\\\]+)[\\/\\\\]sidecar`)
+  );
+  if (named) return named[1];
+  // Fallback for host-specific cache layouts: the path segment right before
+  // /sidecar/ that starts with a digit is the version.
+  const loose = cmd.match(/[\/\\](\d[^\/\\]*)[\/\\]sidecar[\/\\]/);
+  return loose ? loose[1] : null;
 }
 
 function killProcess(pid) {
@@ -175,15 +167,15 @@ function launchSidecar(pluginDir) {
     // spawn + cmd.exe /c double-escapes quotes, breaking the start command
     const sidecarEntry = join(pluginDir, 'sidecar', 'index.mjs');
     try {
-      execSync(`start "" node "${sidecarEntry}"`, {
+      execSync(`start "" node "${sidecarEntry}" ${hostFlag}`, {
         cwd: pluginDir,
         stdio: 'ignore',
       });
     } catch {}
   } else if (os === 'darwin') {
     // macOS: use .command file so it opens in user's default terminal app
-    const cmdFile = join(dir, 'sidecar-launch.command');
-    writeFileSync(cmdFile, `#!/bin/bash\nbash -l -c '${startScript}'\nrm -f "${cmdFile}"\n`, { mode: 0o755 });
+    const cmdFile = join(EVENT_DIR, 'sidecar-launch.command');
+    writeFileSync(cmdFile, `#!/bin/bash\nbash -l -c '${startScript} ${hostFlag}'\nrm -f "${cmdFile}"\n`, { mode: 0o755 });
     try {
       spawn('open', [cmdFile], { detached: true, stdio: 'ignore' }).unref();
     } catch {}
@@ -194,9 +186,9 @@ function launchSidecar(pluginDir) {
       try {
         execSync(`which ${term}`, { stdio: 'pipe' });
         if (term === 'gnome-terminal') {
-          spawn(term, ['--', 'bash', '-l', '-c', startScript], { detached: true, stdio: 'ignore' }).unref();
+          spawn(term, ['--', 'bash', '-l', '-c', `${startScript} ${hostFlag}`], { detached: true, stdio: 'ignore' }).unref();
         } else {
-          spawn(term, ['-e', 'bash', '-l', '-c', startScript], { detached: true, stdio: 'ignore' }).unref();
+          spawn(term, ['-e', 'bash', '-l', '-c', `${startScript} ${hostFlag}`], { detached: true, stdio: 'ignore' }).unref();
         }
         break;
       } catch {}

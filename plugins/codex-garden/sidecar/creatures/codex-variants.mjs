@@ -1,0 +1,201 @@
+// Codex Garden — Codex roster
+//
+// One character in many costumes, mirroring the Claude roster: every shared
+// variant uses the same id / name / rarity / condition as its Claude
+// counterpart (taken from claude-variants.mjs below), so the two collections
+// line up id for id. Only the art differs. Model-named entries (Luna, Terra,
+// Sol, Astra) are Codex-only and live in CODEX_MODELS.
+//
+// Sprite contract: 6 lines × 13 cols, mini 2 × 5. Every glyph must exist in
+// font-cp437.mjs' UNICODE_TO_CP437 table (else the PNG card shows '?').
+//
+// Base template (the Codex character: cloud head, terminal-screen face):
+//   ╭─╮╭─╮╭─╮      line 0: cloud puffs (hats/props replace or flank it)
+//   (┌─────┐)      line 1: screen top
+//   (│ > - │)      line 2: face — two eye slots (cols 5 and 7)
+//   (└─────┘)      line 3: screen bottom
+//    ╰ > - ╯       line 4: body with the chest prompt
+//     ╰╯ ╰╯        line 5: legs
+//
+// mini (garden, 2 lines × 5 chars):
+//    ╭─╮           line 0: cloud (or prop)
+//   (> -)          line 1: face
+
+import { CLAUDE_VARIANTS } from './claude-variants.mjs';
+
+// Codex-specific desc where the shared one names Claude.
+const DESC_OVERRIDES = {
+  normal: 'Just your everyday Codex.',
+};
+
+const CODEX_ART = {
+  // ═══════════════════════════════════
+  // ★ Common
+  // ═══════════════════════════════════
+  normal: {
+    mini: [' ╭─╮ ', '(> -)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      '  (┌─────┐)  ',
+      '  (│ > - │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  sleepy: {
+    mini: [' ╭─╮z', '(▁ ▁)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮ Z',
+      '  (┌─────┐) z',
+      '  (│ ▁ ▁ │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  happy: {
+    mini: [' ╭─╮ ', '(^ ^)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      '  (┌─────┐)  ',
+      '  (│ ^ ^ │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  thinker: {
+    mini: [' ╭─╮?', '(...)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      '  (┌─────┐) ?',
+      '  (│. . .│)  ',
+      '  (└─────┘)  ',
+      ' ? ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  shy: {
+    mini: [' ╭─╮ ', '░><░ '],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      '  (┌─────┐)  ',
+      ' ░(│ > < │)░ ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  wink: {
+    mini: [' ╭─╮*', '(o _)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      '  (┌─────┐)* ',
+      '  (│ o _ │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  surprised: {
+    mini: [' ╭─╮!', '(O O)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮ !',
+      '  (┌─────┐)  ',
+      '  (│ O O │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  chill: {
+    mini: [' ╭─╮ ', '(▀ ▀)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      '  (┌─────┐)  ',
+      '  (│ ▀ ▀ │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯ ~  ',
+    ],
+  },
+  nightowl: {
+    mini: [' ╭─╮*', '(° °)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮ *',
+      '  (┌─────┐)  ',
+      '  (│ ° ° │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  caffeinated: {
+    mini: ['╭─╮ ~', '(••)c'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      '  (┌─────┐)~ ',
+      '  (│ • • │)c ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  clumsy: {
+    mini: ['°╭─╮ ', '(o O)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      ' °(┌─────┐)  ',
+      '  (│ o O │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯ ▄▖ ',
+    ],
+  },
+  whistler: {
+    mini: ['♪╭─╮♪', '(> -)'],
+    sprite: [
+      '♪ ╭─╮╭─╮╭─╮  ',
+      '  (┌─────┐) ♪',
+      '  (│ > - │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  stargazer: {
+    mini: ['*╭─╮*', '(· ·)'],
+    sprite: [
+      '* ╭─╮╭─╮╭─╮ *',
+      '  (┌─────┐)  ',
+      '  (│ · · │)  ',
+      '  (└─────┘)  ',
+      '   ╰ > - ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+  hungry: {
+    mini: [' ╭─╮ ', '(u u)'],
+    sprite: [
+      '  ╭─╮╭─╮╭─╮  ',
+      '  (┌─────┐)  ',
+      '  (│ u u │)  ',
+      '  (└─────┘)  ',
+      '   ╰ ~ ~ ╯   ',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
+};
+
+// Codex-only model entries (Luna ★3, Terra ★4, Sol ★5, Astra ★6) — not drawn yet.
+const CODEX_MODELS = [];
+
+// Shared variants in Claude-roster order, art swapped in. Ids without Codex
+// art yet are left out until they're drawn.
+export const CODEX_VARIANTS = [
+  ...CLAUDE_VARIANTS
+    .filter(c => CODEX_ART[c.id])
+    .map(c => ({ ...c, desc: DESC_OVERRIDES[c.id] ?? c.desc, ...CODEX_ART[c.id] })),
+  ...CODEX_MODELS,
+];

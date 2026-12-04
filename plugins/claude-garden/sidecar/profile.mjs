@@ -1,9 +1,10 @@
-// Claude Garden — Profile card generator and clipboard module
+// Garden — Profile card generator and clipboard module
 
 import { userInfo } from 'node:os';
 import { ALL_CLAUDES, RARITY_STARS, RARITY_NAMES } from './claudes.mjs';
 import { getDiscoveredIds } from './game.mjs';
 import { getEquippedTitle } from './achievements.mjs';
+import { HOST } from './host.mjs';
 
 const CARD_WIDTH = 36; // total width including border chars ║...║
 
@@ -85,7 +86,7 @@ export function generateCard(persistent) {
   lines.push('╔' + '═'.repeat(CARD_WIDTH - 2) + '╗');
 
   // ── Title bar ───────────────────────────────────────────────
-  lines.push(centerRow('Claude Garden'));
+  lines.push(centerRow(HOST.gardenName));
 
   let defaultName = 'Anonymous';
   try { defaultName = userInfo().username || defaultName; } catch {}
@@ -173,7 +174,7 @@ export function generateCard(persistent) {
 
   // ── Install command footer ───────────────────────────────────
   lines.push(divider());
-  lines.push(centerRow('claude plugin add claude-garden'));
+  lines.push(centerRow(HOST.installCmd));
 
   // ── Bottom border ────────────────────────────────────────────
   lines.push('╚' + '═'.repeat(CARD_WIDTH - 2) + '╝');

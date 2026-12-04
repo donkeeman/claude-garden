@@ -1,4 +1,4 @@
-// Claude Garden — ANSI terminal renderer (mascot-based sprites)
+// Garden — ANSI terminal renderer (mascot-based sprites)
 
 import {
   ALL_CLAUDES, RARITY_NAMES, RARITY_STARS, RARITY_COLORS,
@@ -9,6 +9,7 @@ import { getDiscoveredIds, isDiscovered } from './game.mjs';
 import { ACHIEVEMENTS, CATEGORIES, getVisibleAchievements, getEquippedTitle } from './achievements.mjs';
 import { generateCard } from './profile.mjs';
 import { userInfo } from 'node:os';
+import { HOST } from './host.mjs';
 
 // ANSI escape codes
 const C = {
@@ -22,9 +23,11 @@ const C = {
   magenta: '\x1b[35m',
   cyan: '\x1b[36m',
   white: '\x1b[37m',
-  orange: '\x1b[38;5;208m',
-  orangeBright: '\x1b[38;5;214m',
-  orangeDim: '\x1b[38;5;172m',
+  // Accent trio — recolored per host (orange on Claude Code, teal on Codex).
+  // Kept under the `orange*` keys so every existing call site follows along.
+  orange: HOST.accent,
+  orangeBright: HOST.accentBright,
+  orangeDim: HOST.accentDim,
 };
 
 function getWidth() {
@@ -136,7 +139,7 @@ function renderGarden(game) {
   const coinStr = `${streakStr}${C.yellow}${persistent.coins}c${C.reset}`;
   const equippedTitle = getEquippedTitle(persistent);
   const titleSuffix = equippedTitle ? ` ${C.cyan}[${equippedTitle}]${C.reset}` : '';
-  const title = `${C.orange}${C.bold}Claude Garden${C.reset}${titleSuffix}`;
+  const title = `${C.orange}${C.bold}${HOST.gardenName}${C.reset}${titleSuffix}`;
   const gap = Math.max(1, inner - visWidth(strip(title)) - visWidth(strip(coinStr)));
   lines.push(box(`${title}${' '.repeat(gap)}${coinStr}`, W));
   lines.push(midB(W));
@@ -148,7 +151,7 @@ function renderGarden(game) {
   if (garden.length === 0) {
     lines.push(emptyBox(W));
     lines.push(box(centerIn(`${C.dim}Garden is empty...${C.reset}`, inner), W));
-    lines.push(box(centerIn(`${C.dim}Claudes appear as you work${C.reset}`, inner), W));
+    lines.push(box(centerIn(`${C.dim}${HOST.creaturePlural} appear as you work${C.reset}`, inner), W));
     lines.push(emptyBox(W));
   } else {
     lines.push(emptyBox(W));
@@ -255,7 +258,7 @@ function renderCollection(game) {
 
     lines.push(emptyBox(W));
     // 디테일에서는 풀네임 표시
-    lines.push(box(centerIn(`${rc}${C.bold}${cl.name} Claude${C.reset}`, inner), W));
+    lines.push(box(centerIn(`${rc}${C.bold}${cl.name} ${HOST.creature}${C.reset}`, inner), W));
     lines.push(box(centerIn(`${rc}${stars} ${RARITY_NAMES[cl.rarity]}${C.reset}`, inner), W));
     lines.push(emptyBox(W));
     lines.push(box(centerIn(`${C.dim}"${cl.desc}"${C.reset}`, inner), W));
@@ -635,8 +638,10 @@ export function renderSplash() {
   const lines = [];
 
   // Use the canonical normal Claude sprite as the splash mascot
-  const normalClaude = ALL_CLAUDES.find(c => c.id === 'normal');
-  const mascot = normalClaude.sprite.map(line => `${C.orange}${line}${C.reset}`);
+  const mascotSrc = ALL_CLAUDES.find(c => c.id === 'normal')
+    || ALL_CLAUDES.find(c => c.rarity === 1 && !c.condition && !c.secret)
+    || ALL_CLAUDES[0];
+  const mascot = mascotSrc.sprite.map(line => `${C.orange}${line}${C.reset}`);
 
   lines.push(topB(W));
   lines.push(emptyBox(W));
@@ -644,11 +649,11 @@ export function renderSplash() {
     for (const line of mascot) lines.push(box(centerIn(line, inner), W));
     lines.push(emptyBox(W));
   }
-  lines.push(box(centerIn(`${C.bold}${C.orange}Claude Garden${C.reset}`, inner), W));
-  lines.push(box(centerIn(`${C.dim}Claude Code Edition${C.reset}`, inner), W));
+  lines.push(box(centerIn(`${C.bold}${C.orange}${HOST.gardenName}${C.reset}`, inner), W));
+  lines.push(box(centerIn(`${C.dim}${HOST.edition}${C.reset}`, inner), W));
   lines.push(emptyBox(W));
   lines.push(box(centerIn(`${C.dim}Waiting for session...${C.reset}`, inner), W));
-  lines.push(box(centerIn(`${C.dim}Auto-connects on Claude start${C.reset}`, inner), W));
+  lines.push(box(centerIn(`${C.dim}Auto-connects on ${HOST.appName} start${C.reset}`, inner), W));
   lines.push(emptyBox(W));
   lines.push(botB(W));
 
@@ -694,9 +699,9 @@ function renderProfile(game) {
     lines.push(midB(W));
     lines.push(emptyBox(W));
     lines.push(emptyBox(W));
-    lines.push(box(centerIn(`${C.dim}No favorite Claude set${C.reset}`, inner), W));
+    lines.push(box(centerIn(`${C.dim}No favorite ${HOST.creature} set${C.reset}`, inner), W));
     lines.push(emptyBox(W));
-    lines.push(box(centerIn(`${C.dim}Go to Collection > select a Claude${C.reset}`, inner), W));
+    lines.push(box(centerIn(`${C.dim}Go to Collection > select a ${HOST.creature}${C.reset}`, inner), W));
     lines.push(box(centerIn(`${C.dim}and press [F] to set as favorite${C.reset}`, inner), W));
     lines.push(emptyBox(W));
 

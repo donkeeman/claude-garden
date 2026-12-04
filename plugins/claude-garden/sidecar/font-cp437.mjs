@@ -209,6 +209,11 @@ export const UNICODE_TO_CP437 = {
   0x25C0: 0x11, // ◀ left-pointing triangle
   0x00B0: 0xF8, // ° degree sign
   0x00B7: 0xFA, // · middle dot
+  // Rounded box drawing → sharp light-box equivalents
+  0x256D: 0xDA, // ╭ → ┌
+  0x256E: 0xBF, // ╮ → ┐
+  0x256F: 0xD9, // ╯ → ┘
+  0x2570: 0xC0, // ╰ → └
   // No CP437 diagonals — fall back to ASCII
   0x2571: 0x2F, // ╱ → /
   0x2572: 0x5C, // ╲ → \

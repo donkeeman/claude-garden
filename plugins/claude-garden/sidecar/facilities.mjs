@@ -5,7 +5,7 @@ export const FACILITIES = {
     name: 'GPU',
     icon: '>>',
     desc: 'Coins per tool',
-    maxLevel: 10,
+    maxLevel: 12,
     levels: [
       { value: 1,  cost: 0 },       // Lv.1
       { value: 2,  cost: 50 },      // Lv.2
@@ -17,13 +17,15 @@ export const FACILITIES = {
       { value: 24, cost: 15000 },   // Lv.8
       { value: 33, cost: 35000 },   // Lv.9
       { value: 45, cost: 80000 },   // Lv.10
+      { value: 60, cost: 200000 },  // Lv.11
+      { value: 80, cost: 450000 },  // Lv.12
     ],
   },
   ram: {
     name: 'RAM',
     icon: '[]',
     desc: 'Garden slots',
-    maxLevel: 10,
+    maxLevel: 12,
     levels: [
       { value: 8,   cost: 0 },
       { value: 12,  cost: 80 },
@@ -35,13 +37,15 @@ export const FACILITIES = {
       { value: 99,  cost: 25000 },
       { value: 140, cost: 60000 },
       { value: 200, cost: 150000 },
+      { value: 280, cost: 350000 },
+      { value: 400, cost: 800000 },
     ],
   },
   cooling: {
     name: 'Cooling',
     icon: '~~',
     desc: 'Rare multiplier',
-    maxLevel: 10,
+    maxLevel: 12,
     levels: [
       { value: 1.0,  cost: 0 },
       { value: 1.5,  cost: 100 },
@@ -53,6 +57,8 @@ export const FACILITIES = {
       { value: 16.0, cost: 30000 },
       { value: 23.0, cost: 70000 },
       { value: 32.0, cost: 160000 },
+      { value: 45.0, cost: 400000 },
+      { value: 64.0, cost: 900000 },
     ],
   },
   antenna: {

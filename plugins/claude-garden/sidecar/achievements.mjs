@@ -1,5 +1,10 @@
-// Claude Garden — Achievement definitions + check logic
+// Garden — Achievement definitions + check logic
+//
+// Copy is authored with the Claude Code wording; `localize()` rewrites the
+// creature noun for other hosts (Claude → Pet on Codex). On Claude Code the
+// substitution is the identity, so nothing changes there.
 
+import { HOST } from './host.mjs';
 import { ALL_CLAUDES } from './claudes.mjs';
 import { FACILITY_KEYS } from './facilities.mjs';
 import { isDiscovered, getDiscoveredIds } from './game.mjs';
@@ -15,7 +20,12 @@ export const CATEGORIES = {
   streak:     { name: 'Streak',    icon: '>>' },
 };
 
-export const ACHIEVEMENTS = [
+// True only when the list is non-empty and every entry is discovered. A roster
+// with an empty tier (e.g. a host whose roster is still being drawn) must not
+// hand out that tier's mastery for free — [].every() is vacuously true.
+const allDiscovered = (p, list) => list.length > 0 && list.every(c => isDiscovered(p.collection, c.id));
+
+const ACHIEVEMENT_DEFS = [
   // ─── Collection ───
   {
     id: 'first_catch', name: 'First Contact', icon: '[!]',
@@ -52,7 +62,7 @@ export const ACHIEVEMENTS = [
     hint: 'Try different times, long sessions...',
     check: (p) => {
       const nonSecret = ALL_CLAUDES.filter(c => !c.secret);
-      return nonSecret.every(c => isDiscovered(p.collection, c.id));
+      return allDiscovered(p, nonSecret);
     },
   },
   {
@@ -84,7 +94,7 @@ export const ACHIEVEMENTS = [
     desc: 'Discover every Common Claude.',
     hint: 'Collect all white-star Claudes.',
     title: 'Beginner',
-    check: (p) => ALL_CLAUDES.filter(c => c.rarity === 1 && !c.secret).every(c => isDiscovered(p.collection, c.id)),
+    check: (p) => allDiscovered(p, ALL_CLAUDES.filter(c => c.rarity === 1 && !c.secret)),
   },
   {
     id: 'uncommon_master', name: 'Uncommon Master', icon: '<U>',
@@ -92,7 +102,7 @@ export const ACHIEVEMENTS = [
     desc: 'Discover every Uncommon Claude.',
     hint: 'Some appear only on weekends or early mornings.',
     title: 'Collector',
-    check: (p) => ALL_CLAUDES.filter(c => c.rarity === 2 && !c.secret).every(c => isDiscovered(p.collection, c.id)),
+    check: (p) => allDiscovered(p, ALL_CLAUDES.filter(c => c.rarity === 2 && !c.secret)),
   },
   {
     id: 'rare_master', name: 'Rare Master', icon: '<R>',
@@ -100,7 +110,7 @@ export const ACHIEVEMENTS = [
     desc: 'Discover every Rare Claude.',
     hint: 'Upgrade Antenna and Cooling. Night has secrets.',
     title: 'Hunter',
-    check: (p) => ALL_CLAUDES.filter(c => c.rarity === 3 && !c.secret).every(c => isDiscovered(p.collection, c.id)),
+    check: (p) => allDiscovered(p, ALL_CLAUDES.filter(c => c.rarity === 3 && !c.secret)),
   },
   {
     id: 'epic_master', name: 'Epic Master', icon: '<E>',
@@ -108,7 +118,7 @@ export const ACHIEVEMENTS = [
     desc: 'Discover every Epic Claude.',
     hint: 'Antenna Lv.4+. Patience is a virtue.',
     title: 'Connoisseur',
-    check: (p) => ALL_CLAUDES.filter(c => c.rarity === 4 && !c.secret).every(c => isDiscovered(p.collection, c.id)),
+    check: (p) => allDiscovered(p, ALL_CLAUDES.filter(c => c.rarity === 4 && !c.secret)),
   },
   {
     id: 'legendary_master', name: 'Legendary Master', icon: '<L>',
@@ -116,7 +126,7 @@ export const ACHIEVEMENTS = [
     desc: 'Discover every Legendary Claude.',
     hint: 'Max Antenna. Some need special conditions.',
     title: 'Legend',
-    check: (p) => ALL_CLAUDES.filter(c => c.rarity === 5 && !c.secret).every(c => isDiscovered(p.collection, c.id)),
+    check: (p) => allDiscovered(p, ALL_CLAUDES.filter(c => c.rarity === 5 && !c.secret)),
   },
   {
     id: 'grand_master', name: 'Grand Master', icon: '{G}',
@@ -124,7 +134,7 @@ export const ACHIEVEMENTS = [
     desc: 'Discover every non-secret Claude.',
     hint: 'Complete all five rarity tiers.',
     title: 'Grand Master',
-    check: (p) => ALL_CLAUDES.filter(c => !c.secret).every(c => isDiscovered(p.collection, c.id)),
+    check: (p) => allDiscovered(p, ALL_CLAUDES.filter(c => !c.secret)),
   },
 
   // ─── Economy ───
@@ -297,6 +307,23 @@ export const ACHIEVEMENTS = [
     check: (p) => p.streak && p.streak.max >= 30,
   },
 ];
+
+// Swap the creature noun for the active host. Plural first so "Claudes"
+// doesn't get chewed up by the singular rule.
+function localizeText(s) {
+  if (typeof s !== 'string') return s;
+  return s
+    .replace(/Claudes/g, HOST.creaturePlural)
+    .replace(/Claude/g, HOST.creature);
+}
+
+export const ACHIEVEMENTS = ACHIEVEMENT_DEFS.map(a => ({
+  ...a,
+  name: localizeText(a.name),
+  desc: localizeText(a.desc),
+  hint: localizeText(a.hint),
+  title: localizeText(a.title),
+}));
 
 export function checkAchievements(persistent, game) {
   const unlocked = persistent.achievements || {};

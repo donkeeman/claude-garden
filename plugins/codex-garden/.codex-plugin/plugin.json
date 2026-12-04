@@ -1,0 +1,26 @@
+{
+  "name": "codex-garden",
+  "version": "1.4.2",
+  "description": "Collect pets while coding — idle collection game sidecar for Codex",
+  "author": {
+    "name": "donkeeman"
+  },
+  "homepage": "https://github.com/donkeeman/claude-garden",
+  "repository": "https://github.com/donkeeman/claude-garden",
+  "license": "MIT",
+  "keywords": [
+    "game",
+    "sidecar",
+    "collection",
+    "pets"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Codex Garden",
+    "shortDescription": "An idle pet collection game that grows while Codex works",
+    "longDescription": "Codex Garden runs as a terminal sidecar next to Codex. Every tool call earns coins and may hatch one of 39 pets across six rarity tiers. Collect them, chase the rare ones, and upgrade your facilities.",
+    "developerName": "donkeeman",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/donkeeman/claude-garden"
+  }
+}

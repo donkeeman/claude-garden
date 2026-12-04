@@ -1,18 +1,19 @@
 #!/usr/bin/env node
 
-// Claude Garden Sidecar — JSONL watcher + keyboard + game loop
+// Garden Sidecar — JSONL watcher + keyboard + game loop
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { createGame, processToolCall, processToolFail, collectAll, upgrade, finishSession, idleSpawn, gachaRoll, equipTitle, setNickname, setFavoriteClaude, getDiscoveredIds, isDiscovered } from './game.mjs';
 import { render, renderSplash } from './renderer.mjs';
+import { HOST } from './host.mjs';
 import { ALL_CLAUDES } from './claudes.mjs';
 import { saveCardImage } from './card-image.mjs';
 import { FACILITY_KEYS } from './facilities.mjs';
 import { getVisibleAchievements, CATEGORIES } from './achievements.mjs';
 
-const EVENT_DIR = join(homedir(), '.claude', 'claude-garden');
+const EVENT_DIR = HOST.dataDir;
 const EVENT_FILE = join(EVENT_DIR, 'events.jsonl');
 const PID_FILE = join(EVENT_DIR, 'sidecar.pid');
 
@@ -89,7 +90,7 @@ function processNewLines() {
 
     if (event.type === 'session_start') {
       game = createGame(event.session);
-      game.actionLog.push("Session started! Let's grow some Claudes!");
+      game.actionLog.push(`Session started! Let's grow some ${HOST.creaturePlural}!`);
       startIdleTimer();
     }
 
@@ -124,10 +125,10 @@ function setupKeyboard() {
     if (key === '\x03') {
       cleanup();
       clearScreen();
-      const O = '\x1b[38;5;208m';
+      const O = HOST.accent;
       const D = '\x1b[2m';
       const R = '\x1b[0m';
-      console.log(`${O}Claude Garden sidecar stopped!${R}`);
+      console.log(`${O}${HOST.gardenName} sidecar stopped!${R}`);
       if (game) {
         const p = game.persistent;
         console.log(`${D}Collection: ${getDiscoveredIds(p.collection).length}/${ALL_CLAUDES.length} | Coins earned: ${p.totalCoins} | Sessions: ${p.stats.sessionsPlayed}${R}`);

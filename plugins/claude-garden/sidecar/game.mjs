@@ -1,5 +1,6 @@
-// Claude Garden — Game state machine
+// Garden — Game state machine
 
+import { HOST } from './host.mjs';
 import { ALL_CLAUDES, RARITY_STARS, DUP_BONUS } from './claudes.mjs';
 import { FACILITIES, FACILITY_KEYS, getFacilityValue, getUpgradeCost } from './facilities.mjs';
 import { checkAchievements, getAchievement, getTitleAchievements } from './achievements.mjs';
@@ -10,7 +11,7 @@ import { homedir } from 'node:os';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 // Store state in version-independent path to survive plugin updates
-const STATE_DIR = join(homedir(), '.claude', 'claude-garden');
+const STATE_DIR = HOST.dataDir;
 const STATE_PATH = join(STATE_DIR, 'state.json');
 const STATE_BACKUP_PATH = join(STATE_DIR, 'state.json.bak');
 const STATE_TMP_PATH = join(STATE_DIR, 'state.json.tmp');
@@ -286,7 +287,7 @@ export function processToolCall(game, toolName) {
       persistent.stats.totalSpawned++;
       const stars = RARITY_STARS[spawned.rarity];
       const newTag = isNew ? ' [NEW!]' : '';
-      game.actionLog.push(`${stars} ${spawned.name} Claude appeared!${newTag}`);
+      game.actionLog.push(`${stars} ${spawned.name} ${HOST.creature} appeared!${newTag}`);
     }
   } else if (game.garden.length >= capacity && Math.random() < 0.25) {
     game.actionLog.push('Garden full! [Space] to collect.');
@@ -414,7 +415,7 @@ export function idleSpawn(game) {
   persistent.stats.totalSpawned++;
   const stars = RARITY_STARS[spawned.rarity];
   const newTag = isNew ? ' [NEW!]' : '';
-  game.actionLog.push(`${stars} ${spawned.name} Claude wandered in!${newTag}`);
+  game.actionLog.push(`${stars} ${spawned.name} ${HOST.creature} wandered in!${newTag}`);
 
   saveState(persistent);
   checkAndNotifyAchievements(game);
