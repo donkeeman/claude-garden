@@ -658,7 +658,7 @@ export const ALL_CLAUDES = [
     ],
   },
   // ═══════════════════════════════════
-  // ★★★★★★ Mythic (1)
+  // ★★★★★★ Mythic (2)
   // ═══════════════════════════════════
   {
     id: 'mythos', name: 'Mythos', rarity: 6,
@@ -672,6 +672,19 @@ export const ALL_CLAUDES = [
       '\u255a\u2557    \u25c7    \u2554\u255d',
       ' \u255a\u2566\u2566\u2566\u2566\u2550\u2566\u2566\u2566\u2566\u255d ',
       '  \u255a\u255d\u255a\u255d \u255a\u255d\u255a\u255d  ',
+    ],
+  },
+  {
+    id: 'fable', name: 'Fable', rarity: 6,
+    desc: 'The myth, retold for everyone.',
+    mini: ['_.-._', '║◇ ◇║'],
+    sprite: [
+      '  _.-~ ~-._  ',
+      ' ╔═════════╗ ',
+      '╔╝  ◇   ◇  ╚╗',
+      '╚╗    ·    ╔╝',
+      ' ╚╦╦╦╦═╦╦╦╦╝ ',
+      '  ╚╝╚╝ ╚╝╚╝  ',
     ],
   },
 ];
