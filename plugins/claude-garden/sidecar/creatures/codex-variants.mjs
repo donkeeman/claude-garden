@@ -575,14 +575,31 @@ const CODEX_MODELS = [
       '    ╰╯ ╰╯    ',
     ],
   },
-  // Astra ★6 — not drawn yet.
+  {
+    // The flagship, framed in a constellation; the double-line screen is the
+    // Mythic tell, like Mythos/Fable on the Claude side.
+    id: 'astra', name: 'Astra', rarity: 6,
+    desc: 'Charted among the stars. The brightest of them all.',
+    mini: ['*╭─╮·', '║* *║'],
+    sprite: [
+      '*─╭─╮╭─╮╭─╮─·',
+      '│ (╔═════╗) │',
+      '· (║ * * ║) *',
+      '│ (╚═════╝) │',
+      '*─ ╰ > - ╯ ─·',
+      '    ╰╯ ╰╯    ',
+    ],
+  },
 ];
 
-// Shared variants in Claude-roster order, art swapped in. Ids without Codex
-// art yet are left out until they're drawn.
+// Claude-only model entries: no Codex art by design. Every other Claude id
+// must have an entry in CODEX_ART (tools/validate-sprites.mjs enforces it).
+export const CLAUDE_ONLY_IDS = new Set(['haiku', 'sonnet', 'opus', 'fable', 'mythos']);
+
+// Shared variants in Claude-roster order, art swapped in.
 export const CODEX_VARIANTS = [
   ...CLAUDE_VARIANTS
-    .filter(c => CODEX_ART[c.id])
+    .filter(c => !CLAUDE_ONLY_IDS.has(c.id))
     .map(c => ({ ...c, desc: DESC_OVERRIDES[c.id] ?? c.desc, ...CODEX_ART[c.id] })),
   ...CODEX_MODELS,
 ];
